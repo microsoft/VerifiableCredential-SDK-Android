@@ -17,6 +17,28 @@ class DifWordListTest {
     )
 
     @Test
+    fun normalizeDifPasswordLowercasesAndCollapsesWhitespace() {
+        assertEquals("alpha bravo charlie", DifWordList.normalizePassword(" \tALPHA  BRAVO\nCHARLIE\r\n "))
+    }
+
+    @Test
+    fun normalizeDifPasswordPreservesEnglishCaseMapping() {
+        assertEquals("india ii\u0307", DifWordList.normalizePassword("INDIA I\u0130"))
+    }
+
+    @Test
+    fun normalizeDifPasswordAcceptsBlankInput() {
+        listOf("", " ", "\t\r\n").forEach { password ->
+            assertEquals("", DifWordList.normalizePassword(password))
+        }
+    }
+
+    @Test
+    fun normalizeDifPasswordPreservesNormalizedInput() {
+        assertEquals("alpha bravo charlie", DifWordList.normalizePassword("alpha bravo charlie"))
+    }
+
+    @Test
     fun generateDifPasswordTest() {
         repeat(20) {
             DifWordList.wordList = testWordSet
